@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="assets/cloud.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="style.css">
+  <title>WeatherApp</title>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="container">
+    <div class="content">
+      <header class="header">
+        <a href="/">
+          <img src="assets/logo.svg" alt="WeatherApp">
+        </a>
+        <search class="search">
+          <input class="search__input" type="text" placeholder="Поиск по городу">
+          <div class="search__wrapper">
+            <img class="search__wrapped-icon" src="assets/magnifer.svg" alt="magnifer">
+          </div>
+        </search>
+      </header>
+      <main>
+        <section class="weather">
+          <div class="weather__info">
+            <div class="wrapped-info">
+              <h2 class="wrapped-info__city">Москва</h2>
+              <span class="wrapped-info__data">Суббота, 06 января</span>
+              <span class="wrapped-info__time">11:29</span>
+            </div>
+            <div class="wrapped-temperature">
+              <span class="wrapped-temperature__text">-7°</span>
+            </div>
+            <div class="wrapped-weather">
+              <div class="wrapped-weather__text">
+                <img class="wrapped-weather__text__img" src="/assets/cloud.png" alt="current weather">
+                <span class="wrapped-weather__text__text">Облачно</span>
+              </div>
+              <span class="wrapped-weather__extra-info">Ощущается как -11°</span>
+            </div>
+          </div>
+          <div class="weather__group">
+            <div class="group__item"></div>
+            <div class="group__item"></div>
+            <div class="group__item"></div>
+            <div class="group__item"></div>
+            <div class="group__item"></div>
+            <div class="group__item"></div>
+          </div>
+        </section>
+        <section class="section-empty"></section>
+        <footer class="footer"></footer>
+      </main>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

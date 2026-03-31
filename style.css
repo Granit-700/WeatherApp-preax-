@@ -1,0 +1,180 @@
+body {
+  font-family: "Raleway";
+}
+
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-image: url("/public/background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.container {
+  width: 1120px;
+  margin: 32px auto;
+}
+
+.content {
+  background-color: rgba(112, 112, 112, 0.1);
+  backdrop-filter: blur(50px);
+  border-radius: 8px;
+}
+
+.header {
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.search {
+  width: 506px;
+  background-color: rgba(245, 244, 244, 0.4);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search__input {
+  width: 100%;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: #707070;
+}
+
+.search__wrapper {
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search__wrapper-icon {
+  width: 18px;
+  height: 18px;
+}
+
+
+.weather {
+  padding: 32px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.weather__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.wrapped-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+.wrapped-info__city {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #F5F4F4;
+}
+
+.wrapped-info__data {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 24px;
+  text-align: center;
+  color: #F5F4F4;
+}
+
+.wrapped-info__time {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #F5F4F4;
+}
+
+.wrapped-temperature {
+  font-weight: 700;
+  font-size: 112px;
+  line-height: 112px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #F5F4F4;
+}
+
+.wrapped-weather {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.wrapped-weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wrapped-weather__text__img {
+  width: 24px;
+  height: 24px;
+}
+
+.wrapped-weather__text__text {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #F5F4F4;
+}
+
+.wrapped-weather__extra-info {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: center;
+  color: #F5F4F4;
+}
+
+.weather__group {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.group__item {
+  width: 158px;
+  height: 196px;
+  background-color: rgba(245, 244, 244, 0.4);
+  border-radius: 8px;
+}
+
+.section-empty {
+  height: 192px;
+}
+
+.footer {
+  height: 84px;
+}
