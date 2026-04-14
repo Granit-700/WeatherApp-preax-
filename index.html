@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,55 +13,152 @@
   <link rel="stylesheet" href="reset.css">
   <link rel="stylesheet" href="style.css">
   <title>WeatherApp</title>
+  <script src="meteodata.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
+
 <body>
   <div class="background"></div>
   <div class="container">
     <div class="content">
       <header class="header">
-        <a href="/">
+        <a href="index.html">
           <img src="assets/logo.svg" alt="WeatherApp">
         </a>
-        <search class="search">
-          <input class="search__input" type="text" placeholder="Поиск по городу">
-          <div class="search__wrapper">
-            <img class="search__wrapped-icon" src="assets/magnifer.svg" alt="magnifer">
-          </div>
-        </search>
+        <form class="search">
+          <label for="search-input" class="label-hidden">Поиск по городу</label>
+          <input class="search__input" id="search-input" type="search" placeholder="Поиск по городу" autocomplete="off">
+          <button class="search__button" type="button">
+            <img class="search__icon" src="assets/search.svg" alt="search">
+          </button>
+        </form>
       </header>
       <main>
-        <section class="weather">
-          <div class="weather__info">
-            <div class="wrapped-info">
-              <h2 class="wrapped-info__city">Москва</h2>
-              <span class="wrapped-info__data">Суббота, 06 января</span>
-              <span class="wrapped-info__time">11:29</span>
+        <section class="section-weather">
+          <div class="weather-info">
+            <div class="weather-location">
+              <h2 class="weather-location__city"></h2>
+              <span class="weather-location__day"></span>
+              <span class="weather-location__time"></span>
             </div>
-            <div class="wrapped-temperature">
-              <span class="wrapped-temperature__text">-7°</span>
+            <div class="weather-temp">
+              <span>0°</span>
             </div>
-            <div class="wrapped-weather">
-              <div class="wrapped-weather__text">
-                <img class="wrapped-weather__text__img" src="/assets/cloud.png" alt="current weather">
-                <span class="wrapped-weather__text__text">Облачно</span>
+            <div class="weather-condition">
+              <div class="weather-condition__description">
+                <img class="weather-condition__icon" src="assets/cloud.png" alt="current weather">
+                <span class="weather-condition__text-label"></span>
               </div>
-              <span class="wrapped-weather__extra-info">Ощущается как -11°</span>
+              <span class="weather-condition__feels-like"></span>
             </div>
           </div>
-          <div class="weather__group">
-            <div class="group__item"></div>
-            <div class="group__item"></div>
-            <div class="group__item"></div>
-            <div class="group__item"></div>
-            <div class="group__item"></div>
-            <div class="group__item"></div>
-          </div>
+          <ul class="weather-group">
+            <li class="weather-item weather-item--humidity">
+
+              <div class="weather-item__header">
+                <h3 class="weather-item__title">Влажность</h3>
+                <img src="assets/humidity.png" class="icon-32" alt="Humidity">
+                <p class="weather-item__value"></p>
+              </div>
+
+              <div class="weather-item__bar">
+                <div class="progress-bar" style="--percent: 75">
+                  <div class="bar-dot">
+                    <div class="bar-dot--back"></div>
+                  </div>
+                </div>
+
+                <div class="labels-bar">
+                  <span>0%</span>
+                  <span>100%</span>
+                </div>
+              </div>
+
+            </li>
+            <li class="weather-item weather-item--pressure">
+
+              <div class="weather-item__header">
+                <h3 class="weather-item__title">Давление</h3>
+                <img src="assets/barometer.png" class="icon-32" alt="Pressure">
+                <p class="weather-item__value"></p>
+              </div>
+
+              <div class="weather-item__bar">
+                <div class="pressure-bar">
+                  <div class="bar-dot">
+                    <div class="bar-dot--back"></div>
+                  </div>
+                </div>
+                <div class="labels-bar">
+                  <p></p>
+                </div>
+              </div>
+
+            </li>
+            <li class="weather-item weather-item--visibility">
+
+              <div class="weather-item__header">
+                <h3 class="weather-item__title">Видимость</h3>
+                <img src="assets/visibility.png" class="icon-32" alt="visibility">
+                <p class="weather-item__value"></p>
+              </div>
+
+              <div class="weather-item__bar">
+                <div class="progress-bar" style="--percent: 25;">
+                  <div class="bar-dot">
+                    <div class="bar-dot--back"></div>
+                  </div>
+                </div>
+
+                <div class="labels-bar">
+                  <p></p>
+                </div>
+              </div>
+
+            </li>
+            <li class="weather-item weather-item--sunrise weather-item--padding">
+
+              <div class="weather-item__header">
+                <h3 class="weather-item__title">Рассвет</h3>
+                <img src="assets/sunrise.png" class="icon-32" alt="sunrise">
+                <p class="weather-item__value"></p>
+              </div>
+
+              <div class="labels-bar">
+                <p></p>
+              </div>
+
+            </li>
+            <li class="weather-item weather-item--sunset weather-item--padding">
+
+              <div class="weather-item__header">
+                <h3 class="weather-item__title">Закат</h3>
+                <img src="assets/sunset.png" class="icon-32" alt="sunset">
+                <p class="weather-item__value"></p>
+              </div>
+
+              <div class="labels-bar">
+                <p></p>
+              </div>
+
+            </li>
+            <li class="weather-item weather-item--wind weather-item--padding">
+              <div class="weather-item__header">
+                <h3 class="weather-item__title">Сила ветра</h3>
+                <img src="assets/arrow.png" class="icon-32 arrow" alt="wind direction">
+                <p class="weather-item__value"></p>
+              </div>
+              <div class="labels-bar">
+                <p></p>
+              </div>
+            </li>
+          </ul>
         </section>
         <section class="section-empty"></section>
         <footer class="footer"></footer>
       </main>
     </div>
   </div>
-  <script src="script.js"></script>
 </body>
+
 </html>
