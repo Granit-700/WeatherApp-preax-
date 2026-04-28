@@ -1,36 +1,16 @@
+import { meteoData } from "./meteodata.js";
+
 const input = document.querySelector(".search__input");
-const icon = document.querySelector(".search__icon");
-const button = document.querySelector(".search__button");
 
-input.addEventListener("input", (event) => {
-  if (input.value) {
-    icon.src = "assets/close.svg";
-    button.style.cursor = "pointer";
-  } else {
-    icon.src = "assets/search.svg";
-    button.style.cursor = "default";
-  };
-  console.log(event.target.value);
+document.querySelector(".search").addEventListener("submit", (e) => {
+  e.preventDefault();
+  input.value = "";
 });
 
-button.addEventListener('mouseenter', () => {
-  if (input.value) {
-    icon.src = 'assets/close-hover.svg';
-  };
+input.addEventListener("input", (e) => {
+  console.log(e.target.value);
 });
 
-button.addEventListener('mouseleave', () => {
-  if (input.value) {
-    icon.src = 'assets/close.svg';
-  };
-});
-
-button.addEventListener("click", () => {
-  if (input.value) {
-    input.value = "";
-    icon.src = "assets/search.svg";
-  };
-});
 
 // Destructuring
 const {
@@ -47,7 +27,6 @@ const {
   sunset,
   windPower,
 } = meteoData;
-
 
 const setWeatherInfoFields = (selector, value, mod) => {
   // test on valid params
@@ -104,23 +83,29 @@ const setWeatherItemFields = (selector, value, mod) => {
   };
 };
 
+const setWeatherItemCssVar = (name, value) => {
+  document.documentElement.style.setProperty(`--${name}`, value);
+};
+
 const value = " .weather-item__value";
-const label = " .labels-bar p"
+const label = " .labels-bar p";
 
 // Humidity
 setWeatherItemFields(`humidity ${value}`, humidity, "%");
 
-document.querySelector(".weather-item--humidity .progress-bar")
-  .style.setProperty('--percent', humidity);
+setWeatherItemCssVar("humidity", humidity);
 
 // Pressure
 setWeatherItemFields(`pressure ${value}`, pressure.value);
 setWeatherItemFields(`pressure ${label}`, pressure.status);
 
+setWeatherItemCssVar("pressure", pressure.value);
 
 // Visibility
 setWeatherItemFields(`visibility ${value}`, visibility.value, "км");
 setWeatherItemFields(`visibility ${label}`, visibility.status);
+
+setWeatherItemCssVar("visibility", visibility.value);
 
 // Sunrise
 setWeatherItemFields(`sunrise ${value}`, sunrise.value);
@@ -128,7 +113,7 @@ setWeatherItemFields(`sunrise ${label}`, sunrise.status);
 
 // Sunset
 setWeatherItemFields(`sunset ${value}`, sunset.value);
-setWeatherItemFields(`sunset ${label}`, sunset.status);;
+setWeatherItemFields(`sunset ${label}`, sunset.status);
 
 // Wind direction
 setWeatherItemFields(`wind ${value}`, windPower.value, "м/с");
